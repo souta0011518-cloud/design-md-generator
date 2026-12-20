@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DESIGN.mdジェネレーター</title>
+<style>
+:root{--bg:#fff;--fg:#111;--muted:#555;--line:#ddd;--code:#111;--codefg:#eee}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--muted:#aaa;--line:#333;--code:#000;--codefg:#eee}}
+body{font-family:system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;background:var(--bg);color:var(--fg)}
+label{display:block;margin:12px 0 4px}input,select,textarea{width:100%;padding:8px;box-sizing:border-box}
+input[type=checkbox]{width:auto}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+fieldset{border:1px solid var(--line);margin:12px 0}.parts label{display:inline-block;margin:4px 12px 4px 0}
+pre{background:var(--code);color:var(--codefg);padding:16px;overflow:auto;white-space:pre-wrap}
+button{padding:10px 16px;margin:8px 8px 0 0}small,#status{color:var(--muted)}
+</style></head>
+<body><h1>DESIGN.mdジェネレーター</h1>
+<p>AIに画面を作らせる前に、見た目の決まりを先に書くための下書き生成ツール。入力はこのブラウザ内だけで処理され、外部には送信されません。</p>
+<label>プロダクト名<input id="name" value="My App"></label>
+<div class="row">
+<label>メインカラー<input id="color" type="color" value="#2563eb"></label>
+<label>アクセントカラー<input id="accent" type="color" value="#f59e0b"></label>
+</div>
+<div class="row">
+<label>余白の単位(px)<input id="space" type="number" value="8" min="2" max="32"></label>
+<label>角丸(px)<input id="radius" type="number" value="12" min="0" max="32"></label>
+</div>
+<div class="row">
+<label>動きの速さ<select id="motion"><option>150ms（速い）</option><option selected>250ms（標準）</option><option>400ms（ゆったり）</option></select></label>
+<label>文字の雰囲気<select id="tone"><option>きっちり・業務的</option><option selected>やわらかい・親しみやすい</option><option>大胆・広告的</option></select></label>
+</div>
+<div class="row">
+<label>フォント<input id="font" value="system-ui"></label>
+<label>確認する画面幅(px)<input id="width" type="number" value="390" min="320" max="1920"></label>
+</div>
+<label><input id="dark" type="checkbox" checked> ダークモードも用意する</label>
+<fieldset class="parts"><legend>使う画面パーツ（AIへの指示に使う名前）</legend><div id="parts"></div></fieldset>
+<label>追加の禁止事項（1行に1つ）<textarea id="bans" rows="3" placeholder="例: グラデーション背景を使わない"></textarea></label>
+<button id="gen">生成</button><button id="copy">コピー</button><button id="dl">DESIGN.mdをダウンロード</button>
+<span id="status" role="status"></span>
+<pre id="out"></pre>
+<p><small>生成物は入力値から作るオリジナルの下書きです。最終確認は自分で行ってください。</small></p>
+<script src="generator.js"></script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var KEY='designmd-gen-v1';
+var box=$('parts');
+DesignMd.PARTS.forEach(function(p){var l=document.createElement('label');var c=document.createElement('input');c.type='checkbox';c.value=p;c.checked=DesignMd.DEFAULTS.parts.indexOf(p)>=0;l.appendChild(c);l.appendChild(document.createTextNode(' '+p));box.appendChild(l);});
+var fields=['name','color','accent','space','radius','motion','tone','font','width','bans'];
+function read(){var o={};fields.forEach(function(f){o[f]=$(f).value});o.dark=$('dark').checked;o.parts=[].slice.call(box.querySelectorAll('input:checked')).map(function(c){return c.value});return o;}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o)return;fields.forEach(function(f){if(o[f]!=null)$(f).value=o[f]});$('dark').checked=!!o.dark;if(Array.isArray(o.parts))box.querySelectorAll('input').forEach(function(c){c.checked=o.parts.indexOf(c.value)>=0});}catch(e){}}
+function gen(){var o=read();save(o);var md=DesignMd.buildDesignMd(o);$('out').textContent=md;return md;}
+function flash(t){$('status').textContent=t;setTimeout(function(){$('status').textContent=''},2000);}
+$('gen').onclick=gen;
+$('copy').onclick=function(){var md=gen();if(navigator.clipboard){navigator.clipboard.writeText(md).then(function(){flash('コピーしました')},function(){flash('コピーできませんでした')});}else flash('このブラウザではコピー非対応');};
+$('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([gen()],{type:'text/markdown'}));a.download='DESIGN.md';a.click();};
+document.querySelectorAll('input,select,textarea').forEach(function(el){el.addEventListener('input',gen);el.addEventListener('change',gen);});
+load();gen();
+})();
+</script></body></html>

@@ -1,0 +1,128 @@
+// DESIGN.md 生成ロジック（ブラウザ・Node 共通、依存なし）
+(function (root) {
+  'use strict';
+
+  var DEFAULTS = {
+    name: 'My App',
+    color: '#2563eb',
+    accent: '#f59e0b',
+    space: 8,
+    radius: 12,
+    motion: '250ms（標準）',
+    tone: 'やわらかい・親しみやすい',
+    font: 'system-ui',
+    dark: true,
+    width: 390,
+    parts: ['ヒーロー', 'ナビバー', 'カードグリッド', 'モーダル', 'トースト'],
+    bans: ''
+  };
+
+  var PARTS = [
+    'ヒーロー', 'ナビバー', 'サイドバー', 'タブ', 'パンくず', 'カードグリッド',
+    'リスト', 'テーブル', 'フォーム', 'モーダル', 'ドロワー', 'トースト',
+    'バッジ', 'アコーディオン', '空状態', 'ローディング表示'
+  ];
+
+  function hexToRgb(hex) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
+    if (!m) return null;
+    var n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  // WCAG 2.x の相対輝度とコントラスト比
+  function luminance(rgb) {
+    var c = rgb.map(function (v) {
+      v /= 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+
+  function contrast(a, b) {
+    var ra = hexToRgb(a), rb = hexToRgb(b);
+    if (!ra || !rb) return null;
+    var la = luminance(ra), lb = luminance(rb);
+    var hi = Math.max(la, lb), lo = Math.min(la, lb);
+    return Math.round(((hi + 0.05) / (lo + 0.05)) * 100) / 100;
+  }
+
+  function clampInt(v, min, max, fallback) {
+    var n = parseInt(v, 10);
+    if (isNaN(n)) return fallback;
+    return Math.min(max, Math.max(min, n));
+  }
+
+  function normalize(input) {
+    var o = {};
+    input = input || {};
+    Object.keys(DEFAULTS).forEach(function (k) {
+      o[k] = input[k] === undefined || input[k] === null ? DEFAULTS[k] : input[k];
+    });
+    o.name = String(o.name).trim() || DEFAULTS.name;
+    o.color = hexToRgb(o.color) ? String(o.color).toLowerCase() : DEFAULTS.color;
+    o.accent = hexToRgb(o.accent) ? String(o.accent).toLowerCase() : DEFAULTS.accent;
+    o.space = clampInt(o.space, 2, 32, DEFAULTS.space);
+    o.radius = clampInt(o.radius, 0, 32, DEFAULTS.radius);
+    o.width = clampInt(o.width, 320, 1920, DEFAULTS.width);
+    o.dark = o.dark === true || o.dark === 'true' || o.dark === 'on';
+    o.parts = Array.isArray(o.parts) ? o.parts.filter(Boolean) : DEFAULTS.parts;
+    o.bans = String(o.bans || '');
+    return o;
+  }
+
+  function buildDesignMd(input) {
+    var o = normalize(input);
+    var s = o.space;
+    var onWhite = contrast(o.color, '#ffffff');
+    var textOnMain = contrast(o.color, '#ffffff') >= contrast(o.color, '#111111') ? '#ffffff' : '#111111';
+    var textContrast = contrast(o.color, textOnMain);
+    var warn = textContrast < 4.5
+      ? '（注意: メイン色の上の文字はコントラスト比 ' + textContrast + '。4.5未満なので本文には使わず、大きい見出し・アイコンだけにする）'
+      : '';
+    var banLines = o.bans.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+
+    var L = [];
+    L.push('# DESIGN.md — ' + o.name, '');
+    L.push('> AIに画面を作らせる前に読ませる見た目の決まり。ここにない値は使わない。', '');
+    L.push('## 1. 色');
+    L.push('- メイン: ' + o.color + '（白背景とのコントラスト比 ' + onWhite + '）');
+    L.push('- メイン上の文字色: ' + textOnMain + ' ' + warn);
+    L.push('- アクセント: ' + o.accent + '（強調は1画面に1か所まで）');
+    L.push('- 背景/文字の組み合わせはコントラスト比4.5以上');
+    if (o.dark) L.push('- ダークモードあり: 背景 #111111 / 文字 #eeeeee、メイン色は同じ値を使う');
+    L.push('');
+    L.push('## 2. 余白');
+    L.push('- 単位: ' + s + 'px。使ってよい値は ' + [1, 2, 3, 4, 6, 8].map(function (k) { return s * k + 'px'; }).join(' / '));
+    L.push('');
+    L.push('## 3. 角丸');
+    L.push('- カード・ボタン: ' + o.radius + 'px / 入力欄: ' + Math.max(0, Math.round(o.radius / 2)) + 'px');
+    L.push('');
+    L.push('## 4. 動き');
+    L.push('- 遷移: ' + o.motion + '、イージングは ease-out');
+    L.push('- ドラッグ並べ替えは掴んだ要素を少し浮かせ、置き場所を空白で示す');
+    L.push('- prefers-reduced-motion のときは動きを止める');
+    L.push('');
+    L.push('## 5. 文字');
+    L.push('- 雰囲気: ' + o.tone);
+    L.push('- フォント: ' + o.font);
+    L.push('- 見出し/本文/注記の3段階のみ');
+    L.push('');
+    L.push('## 6. 画面パーツの名前');
+    L.push('- 指示はパーツ名で出す: ' + (o.parts.length ? o.parts.join('、') : '（未選択）'));
+    L.push('');
+    L.push('## 7. 禁止');
+    L.push('- 決まりにない色・余白・影を足さない');
+    banLines.forEach(function (l) { L.push('- ' + l); });
+    L.push('');
+    L.push('## 8. 確認');
+    L.push('- 画面幅' + o.width + 'pxで横スクロールなし');
+    L.push('- 上の値以外が使われていないかを最後に見直す');
+    L.push('');
+    return L.join('\n');
+  }
+
+  var api = { DEFAULTS: DEFAULTS, PARTS: PARTS, buildDesignMd: buildDesignMd, contrast: contrast, normalize: normalize };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.DesignMd = api;
+})(typeof self !== 'undefined' ? self : this);

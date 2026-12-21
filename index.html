@@ -9,10 +9,14 @@ label{display:block;margin:12px 0 4px}input,select,textarea{width:100%;padding:8
 input[type=checkbox]{width:auto}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 fieldset{border:1px solid var(--line);margin:12px 0}.parts label{display:inline-block;margin:4px 12px 4px 0}
 pre{background:var(--code);color:var(--codefg);padding:16px;overflow:auto;white-space:pre-wrap}
-button{padding:10px 16px;margin:8px 8px 0 0}small,#status{color:var(--muted)}
+button{padding:10px 16px;margin:8px 8px 0 0}a.want{display:inline-block;padding:10px 16px;margin:8px 8px 0 0;border:1px dashed var(--line);color:inherit}small,#status{color:var(--muted)}
 </style></head>
 <body><h1>DESIGN.mdジェネレーター</h1>
 <p>AIに画面を作らせる前に、見た目の決まりを先に書くための下書き生成ツール。入力はこのブラウザ内だけで処理され、外部には送信されません。</p>
+<fieldset><legend>用途別プリセット</legend>
+<div id="presets"></div>
+<small>LPは無料。管理画面・モバイルは準備中です。「欲しい」を押すとGitHubの要望ページが開きます（入力内容は送られません）。</small>
+</fieldset>
 <label>プロダクト名<input id="name" value="My App"></label>
 <div class="row">
 <label>メインカラー<input id="color" type="color" value="#2563eb"></label>
@@ -33,10 +37,12 @@ button{padding:10px 16px;margin:8px 8px 0 0}small,#status{color:var(--muted)}
 <label><input id="dark" type="checkbox" checked> ダークモードも用意する</label>
 <fieldset class="parts"><legend>使う画面パーツ（AIへの指示に使う名前）</legend><div id="parts"></div></fieldset>
 <label>追加の禁止事項（1行に1つ）<textarea id="bans" rows="3" placeholder="例: グラデーション背景を使わない"></textarea></label>
+<label>追加の確認項目（1行に1つ）<textarea id="checks" rows="3" placeholder="例: 主ボタンの文言は動詞で始める"></textarea></label>
 <button id="gen">生成</button><button id="copy">コピー</button><button id="dl">DESIGN.mdをダウンロード</button>
 <span id="status" role="status"></span>
 <pre id="out"></pre>
 <p><small>生成物は入力値から作るオリジナルの下書きです。最終確認は自分で行ってください。</small></p>
+<p><small><a id="fb" href="#" target="_blank" rel="noopener">感想・要望を送る（GitHub）</a></small></p>
 <script src="generator.js"></script>
 <script>
 (function(){
@@ -44,10 +50,19 @@ var $=function(id){return document.getElementById(id)};
 var KEY='designmd-gen-v1';
 var box=$('parts');
 DesignMd.PARTS.forEach(function(p){var l=document.createElement('label');var c=document.createElement('input');c.type='checkbox';c.value=p;c.checked=DesignMd.DEFAULTS.parts.indexOf(p)>=0;l.appendChild(c);l.appendChild(document.createTextNode(' '+p));box.appendChild(l);});
-var fields=['name','color','accent','space','radius','motion','tone','font','width','bans'];
+var fields=['name','color','accent','space','radius','motion','tone','font','width','bans','checks'];
+var REPO='https://github.com/souta0011518-cloud/design-md-generator/issues/new';
+function issueUrl(title,body){return REPO+'?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);}
+$('fb').href=issueUrl('[感想] ','使ってみた感想・欲しい機能を書いてください（入力したDESIGN.mdの中身は貼らなくて大丈夫です）。');
+var pbox=$('presets');
+Object.keys(DesignMd.PRESETS).forEach(function(k){var p=DesignMd.PRESETS[k];
+ if(p.free){var b=document.createElement('button');b.type='button';b.textContent=p.label+'（無料）';b.onclick=function(){var o=DesignMd.applyPreset(k,read());write(o);gen();flash(p.label+'のプリセットを適用しました');};pbox.appendChild(b);}
+ else{var a=document.createElement('a');a.className='want';a.href=issueUrl('[欲しい] '+p.label+'プリセット','「'+p.label+'」向けプリセットが欲しい。\n\n使う場面（任意）: \n払ってもよい金額（任意）: ');a.target='_blank';a.rel='noopener';a.textContent=p.label+'（準備中・欲しい）';pbox.appendChild(a);}
+});
 function read(){var o={};fields.forEach(function(f){o[f]=$(f).value});o.dark=$('dark').checked;o.parts=[].slice.call(box.querySelectorAll('input:checked')).map(function(c){return c.value});return o;}
 function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
-function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o)return;fields.forEach(function(f){if(o[f]!=null)$(f).value=o[f]});$('dark').checked=!!o.dark;if(Array.isArray(o.parts))box.querySelectorAll('input').forEach(function(c){c.checked=o.parts.indexOf(c.value)>=0});}catch(e){}}
+function write(o){fields.forEach(function(f){if(o[f]!=null)$(f).value=o[f]});$('dark').checked=!!o.dark;if(Array.isArray(o.parts))box.querySelectorAll('input').forEach(function(c){c.checked=o.parts.indexOf(c.value)>=0});}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)write(o);}catch(e){}}
 function gen(){var o=read();save(o);var md=DesignMd.buildDesignMd(o);$('out').textContent=md;return md;}
 function flash(t){$('status').textContent=t;setTimeout(function(){$('status').textContent=''},2000);}
 $('gen').onclick=gen;

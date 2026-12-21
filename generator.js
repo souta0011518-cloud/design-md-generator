@@ -14,8 +14,36 @@
     dark: true,
     width: 390,
     parts: ['ヒーロー', 'ナビバー', 'カードグリッド', 'モーダル', 'トースト'],
-    bans: ''
+    bans: '',
+    checks: ''
   };
+
+  // 用途別プリセット。free:false は有料案Aの候補（公開版では関心計測のみ、値は持たない）
+  var PRESETS = {
+    lp: {
+      label: 'LP（ランディングページ）', free: true,
+      values: {
+        space: 8, radius: 16, motion: '400ms（ゆったり）', tone: '大胆・広告的', width: 390, dark: false,
+        parts: ['ヒーロー', 'ナビバー', 'カードグリッド', 'アコーディオン', 'フォーム', 'トースト'],
+        bans: 'ファーストビューに主ボタンを2つ以上置かない\n自動再生の動画・カルーセルを使わない\n本文を画像の中に入れない',
+        checks: 'ファーストビューに見出し・サブ・主ボタンの3つが収まる\n主ボタンの文言は動詞で始める\nよくある質問はアコーディオンで5問まで'
+      }
+    },
+    admin: { label: '管理画面', free: false },
+    mobile: { label: 'モバイルアプリ', free: false }
+  };
+
+  function applyPreset(key, input) {
+    var p = PRESETS[key];
+    if (!p || !p.values) return null;
+    var o = {};
+    Object.keys(input || {}).forEach(function (k) { o[k] = input[k]; });
+    Object.keys(p.values).forEach(function (k) {
+      var v = p.values[k];
+      o[k] = Array.isArray(v) ? v.slice() : v;
+    });
+    return o;
+  }
 
   var PARTS = [
     'ヒーロー', 'ナビバー', 'サイドバー', 'タブ', 'パンくず', 'カードグリッド',
@@ -68,6 +96,7 @@
     o.dark = o.dark === true || o.dark === 'true' || o.dark === 'on';
     o.parts = Array.isArray(o.parts) ? o.parts.filter(Boolean) : DEFAULTS.parts;
     o.bans = String(o.bans || '');
+    o.checks = String(o.checks || '');
     return o;
   }
 
@@ -80,7 +109,9 @@
     var warn = textContrast < 4.5
       ? '（注意: メイン色の上の文字はコントラスト比 ' + textContrast + '。4.5未満なので本文には使わず、大きい見出し・アイコンだけにする）'
       : '';
-    var banLines = o.bans.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    var lines = function (t) { return t.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean); };
+    var banLines = lines(o.bans);
+    var checkLines = lines(o.checks);
 
     var L = [];
     L.push('# DESIGN.md — ' + o.name, '');
@@ -117,12 +148,13 @@
     L.push('');
     L.push('## 8. 確認');
     L.push('- 画面幅' + o.width + 'pxで横スクロールなし');
+    checkLines.forEach(function (l) { L.push('- ' + l); });
     L.push('- 上の値以外が使われていないかを最後に見直す');
     L.push('');
     return L.join('\n');
   }
 
-  var api = { DEFAULTS: DEFAULTS, PARTS: PARTS, buildDesignMd: buildDesignMd, contrast: contrast, normalize: normalize };
+  var api = { DEFAULTS: DEFAULTS, PARTS: PARTS, PRESETS: PRESETS, applyPreset: applyPreset, buildDesignMd: buildDesignMd, contrast: contrast, normalize: normalize };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DesignMd = api;
 })(typeof self !== 'undefined' ? self : this);

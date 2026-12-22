@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DESIGN.mdジェネレーター</title>
+<title>DESIGN.mdジェネレーター — AIに画面を作らせる前に見た目の決まりを書く</title>
+<meta name="description" content="色・余白・角丸・動き・パーツ名を選ぶだけで、AIにそのまま渡せるDESIGN.mdを作る無料ツール。登録不要、入力はブラウザ内だけで処理します。">
+<link rel="canonical" href="https://souta0011518-cloud.github.io/design-md-generator/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://souta0011518-cloud.github.io/design-md-generator/">
+<meta property="og:title" content="DESIGN.mdジェネレーター">
+<meta property="og:description" content="AIに画面を作らせる前に「見た目の決まり」を書く。無料・登録不要。">
+<meta property="og:image" content="https://souta0011518-cloud.github.io/design-md-generator/og.png"><meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--bg:#fff;--fg:#111;--muted:#555;--line:#ddd;--code:#111;--codefg:#eee}
 @media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--muted:#aaa;--line:#333;--code:#000;--codefg:#eee}}
@@ -9,10 +16,19 @@ label{display:block;margin:12px 0 4px}input,select,textarea{width:100%;padding:8
 input[type=checkbox]{width:auto}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 fieldset{border:1px solid var(--line);margin:12px 0}.parts label{display:inline-block;margin:4px 12px 4px 0}
 pre{background:var(--code);color:var(--codefg);padding:16px;overflow:auto;white-space:pre-wrap}
+h1{font-size:1.6rem;line-height:1.4}h2{font-size:1.15rem;margin-top:28px}a.cta{display:inline-block;padding:12px 20px;border-radius:8px;background:#2563eb;color:#fff;text-decoration:none}
 button{padding:10px 16px;margin:8px 8px 0 0}a.want{display:inline-block;padding:10px 16px;margin:8px 8px 0 0;border:1px dashed var(--line);color:inherit}small,#status{color:var(--muted)}
 </style></head>
-<body><h1>DESIGN.mdジェネレーター</h1>
-<p>AIに画面を作らせる前に、見た目の決まりを先に書くための下書き生成ツール。入力はこのブラウザ内だけで処理され、外部には送信されません。</p>
+<body><p><small>DESIGN.mdジェネレーター</small></p>
+<h1>AIに画面を作らせる前に、「見た目の決まり」を書く</h1>
+<p>色・余白・角丸・動き・パーツ名を選ぶだけで、AIにそのまま渡せるDESIGN.mdができます。</p>
+<p><a class="cta" href="#tool">無料で作る</a></p>
+<p><small>登録不要。入力はこのブラウザ内だけで処理され、外部には送信されません。</small></p>
+<h2>こんなときに</h2>
+<ul><li>AIに作らせるたびに色や余白がバラバラになる</li><li>「いい感じに」としか指示できず、やり直しが続く</li><li>パーツの名前が分からず、指示がぼやける</li></ul>
+<h2>使い方</h2>
+<ol><li>下のフォームで値を選ぶ（文字の読みやすさは自動で計算）</li><li>DESIGN.mdをコピーかダウンロードして、リポジトリの一番上に置く</li><li>AIに「DESIGN.mdの決まりを守って作って」と伝える</li></ol>
+<h2 id="tool">DESIGN.mdを作る</h2>
 <fieldset><legend>用途別プリセット</legend>
 <div id="presets"></div>
 <small>LPは無料。管理画面・モバイルは準備中です。「欲しい」を押すとGitHubの要望ページが開きます（入力内容は送られません）。</small>
@@ -38,8 +54,9 @@ button{padding:10px 16px;margin:8px 8px 0 0}a.want{display:inline-block;padding:
 <fieldset class="parts"><legend>使う画面パーツ（AIへの指示に使う名前）</legend><div id="parts"></div></fieldset>
 <label>追加の禁止事項（1行に1つ）<textarea id="bans" rows="3" placeholder="例: グラデーション背景を使わない"></textarea></label>
 <label>追加の確認項目（1行に1つ）<textarea id="checks" rows="3" placeholder="例: 主ボタンの文言は動詞で始める"></textarea></label>
-<button id="gen">生成</button><button id="copy">コピー</button><button id="dl">DESIGN.mdをダウンロード</button>
+<button id="gen">生成</button><button id="copy">コピー</button><button id="dl">DESIGN.mdをダウンロード</button><button id="share">共有URLをコピー</button>
 <span id="status" role="status"></span>
+<p><small>共有URLには入力した内容が含まれます。社外秘の名前などは入れずに共有してください。</small></p>
 <pre id="out"></pre>
 <p><small>生成物は入力値から作るオリジナルの下書きです。最終確認は自分で行ってください。</small></p>
 <p><small><a id="fb" href="#" target="_blank" rel="noopener">感想・要望を送る（GitHub）</a></small></p>
@@ -63,12 +80,19 @@ function read(){var o={};fields.forEach(function(f){o[f]=$(f).value});o.dark=$('
 function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
 function write(o){fields.forEach(function(f){if(o[f]!=null)$(f).value=o[f]});$('dark').checked=!!o.dark;if(Array.isArray(o.parts))box.querySelectorAll('input').forEach(function(c){c.checked=o.parts.indexOf(c.value)>=0});}
 function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)write(o);}catch(e){}}
-function gen(){var o=read();save(o);var md=DesignMd.buildDesignMd(o);$('out').textContent=md;return md;}
-function flash(t){$('status').textContent=t;setTimeout(function(){$('status').textContent=''},2000);}
+function render(){var md=DesignMd.buildDesignMd(read());$('out').textContent=md;return md;}
+function gen(){save(read());return render();}
+function flash(t){$('status').textContent=t;setTimeout(function(){$('status').textContent=''},4000);}
 $('gen').onclick=gen;
 $('copy').onclick=function(){var md=gen();if(navigator.clipboard){navigator.clipboard.writeText(md).then(function(){flash('コピーしました')},function(){flash('コピーできませんでした')});}else flash('このブラウザではコピー非対応');};
 $('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([gen()],{type:'text/markdown'}));a.download='DESIGN.md';a.click();};
+$('share').onclick=function(){var s=DesignMd.encodeShare(read());if(!s){flash('入力が長すぎるため共有URLを作れません');return;}
+ var u=location.href.split('#')[0]+'#s='+s;if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){flash('共有URLをコピーしました')},function(){flash('コピーできませんでした')});}else flash('このブラウザではコピー非対応');};
+// 共有URLを開いただけでは、自分の保存済み入力を上書きしない（編集・生成した時点で保存）
+function loadShared(){if(location.hash.indexOf('#s=')!==0)return false;var o=DesignMd.decodeShare(location.hash.slice(3));if(!o){flash('共有URLを読み込めませんでした');return false;}
+ write(o);render();flash('共有された設定を読み込みました。内容を確認してから使ってください');$('tool').scrollIntoView();return true;}
+window.addEventListener('hashchange',loadShared);
 document.querySelectorAll('input,select,textarea').forEach(function(el){el.addEventListener('input',gen);el.addEventListener('change',gen);});
-load();gen();
+if(!loadShared()){load();render();}
 })();
 </script></body></html>

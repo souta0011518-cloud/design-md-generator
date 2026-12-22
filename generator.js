@@ -100,6 +100,37 @@
     return o;
   }
 
+  // 共有URL用。既定値と違う項目だけをbase64urlにする（URLの#以降に置くのでサーバーへは送られない）
+  var SHARE_MAX = 6000;
+  var MOTIONS = ['150ms（速い）', '250ms（標準）', '400ms（ゆったり）'];
+  var TONES = ['きっちり・業務的', 'やわらかい・親しみやすい', '大胆・広告的'];
+
+  function encodeShare(input) {
+    var o = normalize(input), d = {};
+    Object.keys(DEFAULTS).forEach(function (k) {
+      if (JSON.stringify(o[k]) !== JSON.stringify(DEFAULTS[k])) d[k] = o[k];
+    });
+    var s = btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+    s = s.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return s.length > SHARE_MAX ? null : s;
+  }
+
+  // 他人が作ったURLも読むため、知っている項目・選択肢だけを通す。壊れていればnull
+  function decodeShare(s) {
+    if (!s || s.length > SHARE_MAX) return null;
+    try {
+      var d = JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))));
+      if (!d || typeof d !== 'object' || Array.isArray(d)) return null;
+      var o = normalize(d);
+      o.name = o.name.replace(/\s+/g, ' ');
+      o.font = String(o.font).replace(/\s+/g, ' ');
+      if (MOTIONS.indexOf(o.motion) < 0) o.motion = DEFAULTS.motion;
+      if (TONES.indexOf(o.tone) < 0) o.tone = DEFAULTS.tone;
+      o.parts = o.parts.filter(function (p) { return PARTS.indexOf(p) >= 0; });
+      return o;
+    } catch (e) { return null; }
+  }
+
   function buildDesignMd(input) {
     var o = normalize(input);
     var s = o.space;
@@ -121,7 +152,11 @@
     L.push('- メイン上の文字色: ' + textOnMain + ' ' + warn);
     L.push('- アクセント: ' + o.accent + '（強調は1画面に1か所まで）');
     L.push('- 背景/文字の組み合わせはコントラスト比4.5以上');
-    if (o.dark) L.push('- ダークモードあり: 背景 #111111 / 文字 #eeeeee、メイン色は同じ値を使う');
+    if (o.dark) {
+      var onDark = contrast(o.color, '#111111');
+      L.push('- ダークモードあり: 背景 #111111 / 文字 #eeeeee、メイン色は同じ値を使う（暗い背景とのコントラスト比 ' + onDark + '）');
+      if (onDark < 4.5) L.push('- 注意: ダークモードではメイン色を文字・リンクの色に使わない（4.5未満）。ボタンの塗りに使い、文字は #eeeeee にする');
+    }
     L.push('');
     L.push('## 2. 余白');
     L.push('- 単位: ' + s + 'px。使ってよい値は ' + [1, 2, 3, 4, 6, 8].map(function (k) { return s * k + 'px'; }).join(' / '));
@@ -154,7 +189,7 @@
     return L.join('\n');
   }
 
-  var api = { DEFAULTS: DEFAULTS, PARTS: PARTS, PRESETS: PRESETS, applyPreset: applyPreset, buildDesignMd: buildDesignMd, contrast: contrast, normalize: normalize };
+  var api = { DEFAULTS: DEFAULTS, PARTS: PARTS, PRESETS: PRESETS, applyPreset: applyPreset, buildDesignMd: buildDesignMd, contrast: contrast, encodeShare: encodeShare, decodeShare: decodeShare, MOTIONS: MOTIONS, TONES: TONES, normalize: normalize };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DesignMd = api;
 })(typeof self !== 'undefined' ? self : this);

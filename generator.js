@@ -15,7 +15,36 @@
     width: 390,
     parts: ['ヒーロー', 'ナビバー', 'カードグリッド', 'モーダル', 'トースト'],
     bans: '',
-    checks: ''
+    checks: '',
+    screens: []
+  };
+
+  // 画面ごとの決まり（選んだ画面だけ6章に追記する）
+  var SCREENS = {
+    settings: {
+      label: '設定画面',
+      rules: [
+        '項目は目的ごとにまとめ、まとまりごとに見出しを付ける',
+        '自動保存か保存ボタンかを画面全体で1つに決め、保存できたことを文字で示す',
+        '退会・削除は通常の項目から離して最下部に置き、実行前に何が消えるかを確認する'
+      ]
+    },
+    error: {
+      label: 'エラー・空の画面',
+      rules: [
+        'エラー画面には、何が起きたか・次にできること・そのためのボタン1つを置く',
+        '0件の画面は「まだ何もない」と「検索で見つからない」で文言を分け、最初の一歩を示す',
+        '通信に失敗しても入力内容を消さず、やり直しボタンを出す'
+      ]
+    },
+    form: {
+      label: '入力フォーム',
+      rules: [
+        '項目名は入力欄の上に常に表示し、プレースホルダーで代用しない',
+        'エラーは該当する欄のすぐ下に、直し方が分かる文で出す（色だけで伝えない）',
+        '送信中はボタンに進行中と表示し、二重送信を防ぐ'
+      ]
+    }
   };
 
   // 用途別プリセット。free:false は有料案Aの候補（公開版では関心計測のみ、値は持たない）
@@ -97,6 +126,7 @@
     o.parts = Array.isArray(o.parts) ? o.parts.filter(Boolean) : DEFAULTS.parts;
     o.bans = String(o.bans || '');
     o.checks = String(o.checks || '');
+    o.screens = Object.keys(SCREENS).filter(function (k) { return Array.isArray(o.screens) && o.screens.indexOf(k) >= 0; });
     return o;
   }
 
@@ -176,6 +206,10 @@
     L.push('');
     L.push('## 6. 画面パーツの名前');
     L.push('- 指示はパーツ名で出す: ' + (o.parts.length ? o.parts.join('、') : '（未選択）'));
+    o.screens.forEach(function (k) {
+      L.push('', '### ' + SCREENS[k].label + 'の決まり');
+      SCREENS[k].rules.forEach(function (t) { L.push('- ' + t); });
+    });
     L.push('');
     L.push('## 7. 禁止');
     L.push('- 決まりにない色・余白・影を足さない');
@@ -189,7 +223,7 @@
     return L.join('\n');
   }
 
-  var api = { DEFAULTS: DEFAULTS, PARTS: PARTS, PRESETS: PRESETS, applyPreset: applyPreset, buildDesignMd: buildDesignMd, contrast: contrast, encodeShare: encodeShare, decodeShare: decodeShare, MOTIONS: MOTIONS, TONES: TONES, normalize: normalize };
+  var api = { DEFAULTS: DEFAULTS, PARTS: PARTS, PRESETS: PRESETS, SCREENS: SCREENS, applyPreset: applyPreset, buildDesignMd: buildDesignMd, contrast: contrast, encodeShare: encodeShare, decodeShare: decodeShare, MOTIONS: MOTIONS, TONES: TONES, normalize: normalize };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DesignMd = api;
 })(typeof self !== 'undefined' ? self : this);

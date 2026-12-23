@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DESIGN.mdの書き方と見本 — AIに渡す「見た目の決まり」8項目</title>
+<meta name="description" content="AIに画面を作らせる前に渡すDESIGN.mdの書き方。色・余白・角丸・動き・文字・パーツ名・禁止・確認の8項目を、あいまいな例と具体的な例で説明します。コピーして使える全文見本つき。">
+<link rel="canonical" href="https://souta0011518-cloud.github.io/design-md-generator/guide.html">
+<meta property="og:type" content="article"><meta property="og:url" content="https://souta0011518-cloud.github.io/design-md-generator/guide.html">
+<meta property="og:title" content="DESIGN.mdの書き方と見本">
+<meta property="og:description" content="AIに渡す「見た目の決まり」を8項目で書く。全文見本つき。">
+<meta property="og:image" content="https://souta0011518-cloud.github.io/design-md-generator/og.png"><meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#fff;--fg:#111;--muted:#555;--line:#ddd;--link:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--muted:#aaa;--line:#333;--link:#93c5fd}}
+body{font-family:system-ui,sans-serif;line-height:1.8;max-width:720px;margin:24px auto;padding:0 16px;background:var(--bg);color:var(--fg)}
+h1{font-size:1.6rem;line-height:1.4}h2{font-size:1.2rem;margin-top:36px}a{color:var(--link)}
+a.cta{display:inline-block;padding:10px 20px;border-radius:8px;background:#2563eb;color:#fff;text-decoration:none}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+pre{background:#111;color:#eee;padding:16px;overflow:auto;white-space:pre-wrap;line-height:1.6}code{overflow-wrap:anywhere}small{color:var(--muted)}
+</style></head>
+<body><p><small><a href="./">DESIGN.mdジェネレーター</a></small></p>
+<h1>DESIGN.mdの書き方と見本</h1>
+<p>DESIGN.mdは、AIに画面を作らせる前に渡す「見た目の決まり」のファイルです。色や余白を先に決めておくと、AIが画面ごとに違う値を選ぶ余地を減らせます。</p>
+<p>ここで紹介する8項目は、このサイトのツールが使っている型です。公式の規格ではないので、必要に応じて足したり削ったりしてください。</p>
+
+<h2>コツは、見て確かめられる形で書くこと</h2>
+<p>「おしゃれに」「広めに」と書いても、守れたかどうかを判定できません。数字か名前で書けば、できた画面と見比べられます。</p>
+<table><thead><tr><th>項目</th><th>あいまいな例</th><th>具体的な例</th></tr></thead><tbody>
+<tr><th>1. 色</th><td>青系で読みやすく</td><td>メインは #2563eb。文字と背景のコントラスト比は4.5以上</td></tr>
+<tr><th>2. 余白</th><td>ゆったりめ</td><td>8 / 16 / 24 / 32 / 48 / 64pxだけを使う</td></tr>
+<tr><th>3. 角丸</th><td>少し丸く</td><td>カードとボタンは12px、入力欄は6px</td></tr>
+<tr><th>4. 動き</th><td>なめらかに</td><td>250ms、ease-out。動きを減らす設定の人には止める</td></tr>
+<tr><th>5. 文字</th><td>見やすい文字</td><td>見出し・本文・注記の3段階だけ</td></tr>
+<tr><th>6. パーツ名</th><td>上に出るお知らせ</td><td>トースト</td></tr>
+<tr><th>7. 禁止</th><td>シンプルに</td><td>決まりにない色・影を足さない</td></tr>
+<tr><th>8. 確認</th><td>スマホ対応</td><td>幅390pxで横スクロールが出ない</td></tr>
+</tbody></table>
+
+<h2>見落としやすいのは、ダークモードの色</h2>
+<p>青の #2563eb は、白い背景とのコントラスト比が5.17あります。ところが、背景が #111111 になると3.65まで下がります。通常サイズの文字に求められる4.5（WCAG 2のレベルAA）に届かないため、同じ青をリンクや本文の色に使い回すと読みにくくなります。</p>
+<p>ダークモードを用意するなら、メイン色を文字に使ってよいかどうかまで書いておきます。</p>
+
+<h2>全文の見本</h2>
+<p>予約アプリの紹介ページを想定した見本です。コピーして、値を自分のものに置き換えて使えます。</p>
+<pre id="sample"># DESIGN.md — 予約アプリの紹介ページ
+
+&gt; AIに画面を作らせる前に読ませる見た目の決まり。ここにない値は使わない。
+
+## 1. 色
+- メイン: #2563eb（白背景とのコントラスト比 5.17）
+- メイン上の文字色: #ffffff 
+- アクセント: #f59e0b（強調は1画面に1か所まで）
+- 背景/文字の組み合わせはコントラスト比4.5以上
+- ダークモードあり: 背景 #111111 / 文字 #eeeeee、メイン色は同じ値を使う（暗い背景とのコントラスト比 3.65）
+- 注意: ダークモードではメイン色を文字・リンクの色に使わない（4.5未満）。ボタンの塗りに使い、文字は #eeeeee にする
+
+## 2. 余白
+- 単位: 8px。使ってよい値は 8px / 16px / 24px / 32px / 48px / 64px
+
+## 3. 角丸
+- カード・ボタン: 16px / 入力欄: 8px
+
+## 4. 動き
+- 遷移: 400ms（ゆったり）、イージングは ease-out
+- ドラッグ並べ替えは掴んだ要素を少し浮かせ、置き場所を空白で示す
+- prefers-reduced-motion のときは動きを止める
+
+## 5. 文字
+- 雰囲気: 大胆・広告的
+- フォント: system-ui
+- 見出し/本文/注記の3段階のみ
+
+## 6. 画面パーツの名前
+- 指示はパーツ名で出す: ヒーロー、ナビバー、カードグリッド、アコーディオン、フォーム、トースト
+
+### 入力フォームの決まり
+- 項目名は入力欄の上に常に表示し、プレースホルダーで代用しない
+- エラーは該当する欄のすぐ下に、直し方が分かる文で出す（色だけで伝えない）
+- 送信中はボタンに進行中と表示し、二重送信を防ぐ
+
+## 7. 禁止
+- 決まりにない色・余白・影を足さない
+- ファーストビューに主ボタンを2つ以上置かない
+- 自動再生の動画・カルーセルを使わない
+- 本文を画像の中に入れない
+
+## 8. 確認
+- 画面幅390pxで横スクロールなし
+- ファーストビューに見出し・サブ・主ボタンの3つが収まる
+- 主ボタンの文言は動詞で始める
+- よくある質問はアコーディオンで5問まで
+- 上の値以外が使われていないかを最後に見直す
+</pre>
+<p><a class="cta" href="./#s=eyJuYW1lIjoi5LqI57SE44Ki44OX44Oq44Gu57S55LuL44Oa44O844K4IiwicmFkaXVzIjoxNiwibW90aW9uIjoiNDAwbXPvvIjjgobjgaPjgZ_jgorvvIkiLCJ0b25lIjoi5aSn6IOG44O75bqD5ZGK55qEIiwicGFydHMiOlsi44OS44O844Ot44O8Iiwi44OK44OT44OQ44O8Iiwi44Kr44O844OJ44Kw44Oq44OD44OJIiwi44Ki44Kz44O844OH44Kj44Kq44OzIiwi44OV44Kp44O844OgIiwi44OI44O844K544OIIl0sImJhbnMiOiLjg5XjgqHjg7zjgrnjg4jjg5Pjg6Xjg7zjgavkuLvjg5zjgr_jg7PjgpIy44Gk5Lul5LiK572u44GL44Gq44GEXG7oh6rli5Xlho3nlJ_jga7li5XnlLvjg7vjgqvjg6vjg7zjgrvjg6vjgpLkvb_jgo_jgarjgYRcbuacrOaWh-OCkueUu-WDj-OBruS4reOBq-WFpeOCjOOBquOBhCIsImNoZWNrcyI6IuODleOCoeODvOOCueODiOODk-ODpeODvOOBq-imi-WHuuOBl-ODu-OCteODluODu-S4u-ODnOOCv-ODs-OBrjPjgaTjgYzlj47jgb7jgotcbuS4u-ODnOOCv-ODs-OBruaWh-iogOOBr-WLleipnuOBp-Wni-OCgeOCi1xu44KI44GP44GC44KL6LOq5ZWP44Gv44Ki44Kz44O844OH44Kj44Kq44Oz44GnNeWVj-OBvuOBpyIsInNjcmVlbnMiOlsiZm9ybSJdfQ">この見本をツールで開いて直す</a></p>
+
+<h2>AIに読ませる方法</h2>
+<ol>
+<li>ファイル名を <code>DESIGN.md</code> にして、リポジトリの一番上に置きます。</li>
+<li>画面を頼むときに「DESIGN.mdの決まりを守って作って」と伝えます。</li>
+<li>Claude Codeで毎回読ませたい場合は、<code>CLAUDE.md</code> に <code>@DESIGN.md</code> と1行書くと、その内容も読み込まれます。</li>
+<li>できた画面を「8. 確認」の項目と見比べ、外れていたらその行を示して直してもらいます。</li>
+</ol>
+<p>DESIGN.mdを渡しても、AIが必ず守るとは限りません。最後の見比べは省かないでください。</p>
+<p><a href="./">自分の値でDESIGN.mdを作る（無料・登録不要）</a></p>
+<p><small><a href="https://github.com/souta0011518-cloud/design-md-generator/issues/new?title=%5B%E6%84%9F%E6%83%B3%5D%20" target="_blank" rel="noopener">感想・要望を送る（GitHub）</a></small></p>
+</body></html>

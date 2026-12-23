@@ -28,6 +28,7 @@ button{padding:10px 16px;margin:8px 8px 0 0}a.want{display:inline-block;padding:
 <ul><li>AIに作らせるたびに色や余白がバラバラになる</li><li>「いい感じに」としか指示できず、やり直しが続く</li><li>パーツの名前が分からず、指示がぼやける</li></ul>
 <h2>使い方</h2>
 <ol><li>下のフォームで値を選ぶ（文字の読みやすさは自動で計算）</li><li>DESIGN.mdをコピーかダウンロードして、リポジトリの一番上に置く</li><li>AIに「DESIGN.mdの決まりを守って作って」と伝える</li></ol>
+<p><a href="guide.html">DESIGN.mdの書き方と見本を読む</a></p>
 <h2 id="tool">DESIGN.mdを作る</h2>
 <fieldset><legend>用途別プリセット</legend>
 <div id="presets"></div>
@@ -52,6 +53,7 @@ button{padding:10px 16px;margin:8px 8px 0 0}a.want{display:inline-block;padding:
 </div>
 <label><input id="dark" type="checkbox" checked> ダークモードも用意する</label>
 <fieldset class="parts"><legend>使う画面パーツ（AIへの指示に使う名前）</legend><div id="parts"></div></fieldset>
+<fieldset class="parts"><legend>画面ごとの決まり（選んだ画面の分だけ追記）</legend><div id="screens"></div></fieldset>
 <label>追加の禁止事項（1行に1つ）<textarea id="bans" rows="3" placeholder="例: グラデーション背景を使わない"></textarea></label>
 <label>追加の確認項目（1行に1つ）<textarea id="checks" rows="3" placeholder="例: 主ボタンの文言は動詞で始める"></textarea></label>
 <button id="gen">生成</button><button id="copy">コピー</button><button id="dl">DESIGN.mdをダウンロード</button><button id="share">共有URLをコピー</button>
@@ -67,6 +69,8 @@ var $=function(id){return document.getElementById(id)};
 var KEY='designmd-gen-v1';
 var box=$('parts');
 DesignMd.PARTS.forEach(function(p){var l=document.createElement('label');var c=document.createElement('input');c.type='checkbox';c.value=p;c.checked=DesignMd.DEFAULTS.parts.indexOf(p)>=0;l.appendChild(c);l.appendChild(document.createTextNode(' '+p));box.appendChild(l);});
+var sbox=$('screens');
+Object.keys(DesignMd.SCREENS).forEach(function(k){var l=document.createElement('label');var c=document.createElement('input');c.type='checkbox';c.value=k;l.appendChild(c);l.appendChild(document.createTextNode(' '+DesignMd.SCREENS[k].label));sbox.appendChild(l);});
 var fields=['name','color','accent','space','radius','motion','tone','font','width','bans','checks'];
 var REPO='https://github.com/souta0011518-cloud/design-md-generator/issues/new';
 function issueUrl(title,body){return REPO+'?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);}
@@ -76,9 +80,9 @@ Object.keys(DesignMd.PRESETS).forEach(function(k){var p=DesignMd.PRESETS[k];
  if(p.free){var b=document.createElement('button');b.type='button';b.textContent=p.label+'（無料）';b.onclick=function(){var o=DesignMd.applyPreset(k,read());write(o);gen();flash(p.label+'のプリセットを適用しました');};pbox.appendChild(b);}
  else{var a=document.createElement('a');a.className='want';a.href=issueUrl('[欲しい] '+p.label+'プリセット','「'+p.label+'」向けプリセットが欲しい。\n\n使う場面（任意）: \n払ってもよい金額（任意）: ');a.target='_blank';a.rel='noopener';a.textContent=p.label+'（準備中・欲しい）';pbox.appendChild(a);}
 });
-function read(){var o={};fields.forEach(function(f){o[f]=$(f).value});o.dark=$('dark').checked;o.parts=[].slice.call(box.querySelectorAll('input:checked')).map(function(c){return c.value});return o;}
+function read(){var o={};fields.forEach(function(f){o[f]=$(f).value});o.dark=$('dark').checked;o.parts=[].slice.call(box.querySelectorAll('input:checked')).map(function(c){return c.value});o.screens=[].slice.call(sbox.querySelectorAll('input:checked')).map(function(c){return c.value});return o;}
 function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
-function write(o){fields.forEach(function(f){if(o[f]!=null)$(f).value=o[f]});$('dark').checked=!!o.dark;if(Array.isArray(o.parts))box.querySelectorAll('input').forEach(function(c){c.checked=o.parts.indexOf(c.value)>=0});}
+function write(o){fields.forEach(function(f){if(o[f]!=null)$(f).value=o[f]});$('dark').checked=!!o.dark;if(Array.isArray(o.parts))box.querySelectorAll('input').forEach(function(c){c.checked=o.parts.indexOf(c.value)>=0});sbox.querySelectorAll('input').forEach(function(c){c.checked=Array.isArray(o.screens)&&o.screens.indexOf(c.value)>=0});}
 function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)write(o);}catch(e){}}
 function render(){var md=DesignMd.buildDesignMd(read());$('out').textContent=md;return md;}
 function gen(){save(read());return render();}

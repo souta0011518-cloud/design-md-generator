@@ -180,6 +180,7 @@
     L.push('## 1. 色');
     L.push('- メイン: ' + o.color + '（白背景とのコントラスト比 ' + onWhite + '）');
     L.push('- メイン上の文字色: ' + textOnMain + ' ' + warn);
+    L.push('- 背景: #ffffff / 本文の文字: #111111');
     L.push('- アクセント: ' + o.accent + '（強調は1画面に1か所まで）');
     L.push('- 背景/文字の組み合わせはコントラスト比4.5以上');
     if (o.dark) {

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DESIGN.mdチェッカー — AIが作ったCSSが決まりを守れているか確認</title>
+<meta name="description" content="AIが作ったCSSやHTMLを貼ると、DESIGN.mdにない色・余白・角丸・動きの値を行番号つきで見つけ、AIに渡す直し依頼文を作る無料ツール。登録不要、入力はブラウザ内だけで処理します。">
+<link rel="canonical" href="https://souta0011518-cloud.github.io/design-md-generator/check.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://souta0011518-cloud.github.io/design-md-generator/check.html">
+<meta property="og:title" content="DESIGN.mdチェッカー">
+<meta property="og:description" content="AIが作ったCSSから、決まりにない色・余白・角丸・動きを見つける。無料・登録不要。">
+<meta property="og:image" content="https://souta0011518-cloud.github.io/design-md-generator/og.png"><meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#fff;--fg:#111;--muted:#555;--line:#ddd;--link:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--muted:#aaa;--line:#333;--link:#93c5fd}}
+body{font-family:system-ui,sans-serif;line-height:1.7;max-width:720px;margin:24px auto;padding:0 16px;background:var(--bg);color:var(--fg)}
+h1{font-size:1.6rem;line-height:1.4}h2{font-size:1.15rem;margin-top:28px}a{color:var(--link)}small,.muted{color:var(--muted)}
+label{display:block;margin:16px 0 4px}textarea{width:100%;padding:8px;box-sizing:border-box;font-family:ui-monospace,monospace}
+button{padding:10px 16px;margin:8px 8px 0 0}li{overflow-wrap:anywhere}code{overflow-wrap:anywhere}
+pre{background:#111;color:#eee;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head>
+<body><p><small><a href="./">DESIGN.mdジェネレーター</a></small></p>
+<h1>AIが作った画面が、決まりを守れているか確認する</h1>
+<p>CSSかHTMLを貼ると、DESIGN.mdにない色・余白・角丸・動きの値を行番号つきで見つけ、AIに渡す直し依頼文を作ります。</p>
+<p><small>登録不要。入力はこのブラウザ内だけで処理され、外部には送信されません。</small></p>
+<label for="md">DESIGN.md（<span id="from"></span>）</label><textarea id="md" rows="8" spellcheck="false"></textarea>
+<label for="css">AIが作ったCSS、またはHTML</label><textarea id="css" rows="12" spellcheck="false" placeholder=".card { padding: 13px; border-radius: 10px; }"></textarea>
+<button id="run">確認する</button><button id="ex">例を入れる</button>
+<div id="result" role="status"></div>
+<ul id="list"></ul>
+<div id="fixbox" hidden><h2>AIに渡す直し依頼文</h2><button id="copy">コピー</button> <span id="copied" class="muted" role="status"></span><pre id="fix"></pre></div>
+<details id="unk" hidden><summary></summary><ul id="ulist"></ul></details>
+<h2>見ているもの、見ていないもの</h2>
+<ul>
+<li>見ているもの: 色、margin・padding・gap、border-radius、transition・animationの長さ。同じ貼り付けの中にあるCSS変数はたどります。</li>
+<li>見ていないもの: Tailwindなどのクラス名、JSXのstyle、文字の大きさ、影、コントラスト、画面の見た目そのもの。</li>
+<li>色は透明度を除いて比べます。emや%、calc()、hsl()などは判定せず「未確認」に出します。</li>
+</ul>
+<p><small><a id="fb" target="_blank" rel="noopener">感想を送る（GitHub）</a> ／ <a id="want" target="_blank" rel="noopener">Tailwind対応や、公開前に自動で確認する版が欲しい（GitHub）</a></small></p>
+<script src="generator.js"></script><script src="checker.js"></script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function issueUrl(t,b){return 'https://github.com/souta0011518-cloud/design-md-generator/issues/new?title='+encodeURIComponent(t)+'&body='+encodeURIComponent(b);}
+$('fb').href=issueUrl('[感想] チェッカー','使ってみた感想を書いてください（コードの中身は貼らなくて大丈夫です）。');
+$('want').href=issueUrl('[欲しい] チェッカーの対応追加','欲しいもの（Tailwind対応 / 公開前の自動確認 / その他）: \n使う場面（任意）: \n払ってもよい金額（任意）: ');
+var saved=null;try{saved=JSON.parse(localStorage.getItem('designmd-gen-v1')||'null');}catch(e){}
+$('md').value=DesignMd.buildDesignMd(saved||{});
+$('from').textContent=saved?'ジェネレーターで作った内容。別のものに貼り替えられます':'見本。自分のものに貼り替えてください';
+var SHOW=200;
+function item(ul,text,code){var li=document.createElement('li'),c=document.createElement('code');c.textContent=code;li.appendChild(document.createTextNode(text+' '));li.appendChild(c);ul.appendChild(li);return li;}
+function clear(){$('result').textContent='';$('list').textContent='';$('ulist').textContent='';$('fixbox').hidden=true;$('unk').hidden=true;$('copied').textContent='';}
+function run(){
+ clear();
+ if(!$('css').value.trim()){$('result').textContent='CSSかHTMLを貼ってください。';return;}
+ var r=DesignCheck.check($('md').value,$('css').value),K=DesignCheck.KINDS,msg;
+ if(r.error){$('result').textContent=r.error;return;}
+ if(r.skipped.length===Object.keys(K).length)msg='DESIGN.mdから決まりを読み取れませんでした。「## 色」「## 余白」のような見出しと、#2563eb や 8px のような値が必要です。';
+ else if(!r.checked)msg='確認できる値がありませんでした。CSSか、<style>・style属性のあるHTMLを貼ってください。';
+ else msg=r.checked+'か所を照合し、決まりにない値は'+r.issues.length+'か所でした。';
+ if(r.skipped.length&&r.skipped.length<4)msg+=' 決まりが見つからず照合していない項目: '+r.skipped.map(function(k){return K[k]}).join('、')+'。';
+ $('result').textContent=msg;
+ r.issues.slice(0,SHOW).forEach(function(i){item($('list'),i.line+'行目・'+K[i.kind]+': '+i.found+(i.suggest?'（近い値は '+i.suggest+'）':''),i.prop+': '+i.value);});
+ if(r.issues.length>SHOW)item($('list'),'ほか'+(r.issues.length-SHOW)+'か所は','直し依頼文に入っています');
+ if(r.issues.length){$('fix').textContent=DesignCheck.fixRequest(r);$('fixbox').hidden=false;}
+ if(r.unknown.length){$('unk').hidden=false;$('unk').querySelector('summary').textContent='未確認の値 '+r.unknown.length+'か所（自分の目で確認してください）';r.unknown.slice(0,SHOW).forEach(function(u){item($('ulist'),u.line+'行目・'+K[u.kind],u.prop+': '+u.value);});}
+}
+$('run').onclick=run;
+$('ex').onclick=function(){$('css').value='.card {\n  color: #333333;\n  padding: 13px 16px;\n  border-radius: 10px;\n  transition: transform 0.3s ease-out;\n}\n.button {\n  background: #2563eb;\n  color: #ffffff;\n  padding: 8px 16px;\n  border-radius: 12px;\n}';run();};
+// 入力を変えたら古い結果を残さない
+['md','css'].forEach(function(id){$(id).addEventListener('input',clear);});
+$('copy').onclick=function(){if(!navigator.clipboard){$('copied').textContent='このブラウザではコピー非対応';return;}navigator.clipboard.writeText($('fix').textContent).then(function(){$('copied').textContent='コピーしました'},function(){$('copied').textContent='コピーできませんでした'});};
+})();
+</script></body></html>

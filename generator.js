@@ -80,6 +80,26 @@
     'バッジ', 'アコーディオン', '空状態', 'ローディング表示'
   ];
 
+  // パーツごとの挙動の決まり。選んだパーツの分だけ6章に書く（parts.html の依頼文にも使う）
+  var PART_RULES = {
+    'ヒーロー': '見出し・補足文・主ボタン1つだけを置く',
+    'ナビバー': '今いるページを色以外（下線など）でも示す',
+    'サイドバー': '狭い画面では隠し、メニューボタンで開く',
+    'タブ': '選択中を色以外でも示し、切り替えても入力中の内容を消さない',
+    'パンくず': '上の階層はリンクにし、今いるページはリンクにしない',
+    'カードグリッド': '狭い画面では1列にし、カード内の並び順をそろえる',
+    'リスト': '1行の主な操作は1つにし、残りはメニューにまとめる',
+    'テーブル': '数字は右揃えにし、狭い画面では表の中だけを横スクロールさせる',
+    'フォーム': '項目名を入力欄の上に常に出し、エラーは欄のすぐ下に出す',
+    'モーダル': 'Escキーと閉じるボタンで閉じられ、閉じたら開いたボタンに戻る',
+    'ドロワー': '背景を押すかEscキーで閉じられ、開いている間は後ろを動かさない',
+    'トースト': '完了の知らせだけに使い、直しが必要なエラーには使わない',
+    'バッジ': '色だけに頼らず、短い文字か数字を入れる',
+    'アコーディオン': '見出しだけで中身が分かる文にし、開閉の状態を印で示す',
+    '空状態': '何がまだないかと、最初にする操作を1つ示す',
+    'ローディング表示': '読み込み後と同じ大きさの枠を先に出し、画面のずれを防ぐ'
+  };
+
   function hexToRgb(hex) {
     var m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
     if (!m) return null;
@@ -207,6 +227,9 @@
     L.push('');
     L.push('## 6. 画面パーツの名前');
     L.push('- 指示はパーツ名で出す: ' + (o.parts.length ? o.parts.join('、') : '（未選択）'));
+    o.parts.forEach(function (p) {
+      if (Object.prototype.hasOwnProperty.call(PART_RULES, p)) L.push('- ' + p + ': ' + PART_RULES[p]);
+    });
     o.screens.forEach(function (k) {
       L.push('', '### ' + SCREENS[k].label + 'の決まり');
       SCREENS[k].rules.forEach(function (t) { L.push('- ' + t); });
@@ -224,7 +247,7 @@
     return L.join('\n');
   }
 
-  var api = { DEFAULTS: DEFAULTS, PARTS: PARTS, PRESETS: PRESETS, SCREENS: SCREENS, applyPreset: applyPreset, buildDesignMd: buildDesignMd, contrast: contrast, encodeShare: encodeShare, decodeShare: decodeShare, MOTIONS: MOTIONS, TONES: TONES, normalize: normalize };
+  var api = { DEFAULTS: DEFAULTS, PARTS: PARTS, PART_RULES: PART_RULES, PRESETS: PRESETS, SCREENS: SCREENS, applyPreset: applyPreset, buildDesignMd: buildDesignMd, contrast: contrast, encodeShare: encodeShare, decodeShare: decodeShare, MOTIONS: MOTIONS, TONES: TONES, normalize: normalize };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DesignMd = api;
 })(typeof self !== 'undefined' ? self : this);

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>画面パーツの名前一覧（絵つき16種） — AIへの頼み方つき</title>
+<meta name="description" content="モーダル、トースト、アコーディオンなど画面パーツ16種の名前を、絵と「こんなときに」から探せます。AIにそのまま渡せる依頼文つき。無料・登録不要。">
+<link rel="canonical" href="https://souta0011518-cloud.github.io/design-md-generator/parts.html">
+<meta property="og:type" content="article"><meta property="og:url" content="https://souta0011518-cloud.github.io/design-md-generator/parts.html">
+<meta property="og:title" content="画面パーツの名前一覧（絵つき16種）">
+<meta property="og:description" content="名前が分からないパーツを絵で探し、AIへの依頼文をコピーできる。無料・登録不要。">
+<meta property="og:image" content="https://souta0011518-cloud.github.io/design-md-generator/og.png"><meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#fff;--fg:#111;--muted:#555;--line:#ddd;--link:#1d4ed8;--fill:#d4d4d4;--text:#8a8a8a;--main:#2563eb}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--muted:#aaa;--line:#333;--link:#93c5fd;--fill:#3d3d3d;--text:#8a8a8a;--main:#60a5fa}}
+body{font-family:system-ui,sans-serif;line-height:1.7;max-width:720px;margin:24px auto;padding:0 16px;background:var(--bg);color:var(--fg)}
+h1{font-size:1.6rem;line-height:1.4}h2{font-size:1.15rem;margin:0}a{color:var(--link)}small,.muted{color:var(--muted)}
+input{width:100%;padding:8px;box-sizing:border-box;font-size:1rem}button{padding:8px 16px}
+ul{list-style:none;padding:0}li{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:24px 0;border-top:1px solid var(--line)}li[hidden]{display:none}
+li p{margin:4px 0}.ask{border-left:4px solid var(--main);padding-left:8px;margin:8px 0}
+svg{width:100%;max-width:160px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.r{fill:none;stroke:var(--text)}.f{fill:var(--fill)}.l{fill:var(--text)}.a{fill:var(--main)}.b{fill:var(--bg);stroke:var(--text)}
+@media (max-width:520px){li{grid-template-columns:1fr}}
+</style></head>
+<body><p><small><a href="./">DESIGN.mdジェネレーター</a></small></p>
+<h1>画面パーツの名前を、絵で探す</h1>
+<p>AIに「上に出るお知らせみたいなの」と頼むより、パーツの名前と動き方を伝えるほうが、意図のずれを減らせます。名前が分からないときは、絵か困りごとから探してください。</p>
+<label for="q">名前や困りごとで絞り込む</label><input id="q" type="search" placeholder="例: 保存、削除、真っ白">
+<p id="count" class="muted" role="status"></p>
+<ul id="list">
+<li id="ヒーロー" data-q="ヒーロー ヒーローセクション、ファーストビュー ページを開いて最初に見える、大きな見出しの部分 何のページか、開いた瞬間に伝わらない"><svg viewBox="0 0 120 72" aria-hidden="true"><rect class="l" x="25" y="18" width="70" height="7" rx="2"/><rect class="l" x="35" y="31" width="50" height="3" rx="2"/><rect class="a" x="42" y="43" width="36" height="12" rx="2"/></svg><div><h2>ヒーロー</h2>
+<p class="muted">別の呼び方: ヒーローセクション、ファーストビュー</p>
+<p>ページを開いて最初に見える、大きな見出しの部分。</p>
+<p><b>こんなときに:</b> 何のページか、開いた瞬間に伝わらない</p>
+<p class="ask">ここは「ヒーロー」で作ってください。決まり: 見出し・補足文・主ボタン1つだけを置く。</p><button type="button">依頼文をコピー</button></div></li>
+<li id="ナビバー" data-q="ナビバー ナビゲーションバー、グローバルナビ 画面の上にある、主なページへのリンクの列 ほかのページへの行き方が分からない"><svg viewBox="0 0 120 72" aria-hidden="true"><rect class="f" x="6" y="6" width="108" height="13" rx="2"/><rect class="a" x="10" y="10" width="14" height="5" rx="2"/><rect class="l" x="62" y="11" width="13" height="3" rx="2"/><rect class="l" x="79" y="11" width="13" height="3" rx="2"/><rect class="l" x="96" y="11" width="13" height="3" rx="2"/></svg><div><h2>ナビバー</h2>
+<p class="muted">別の呼び方: ナビゲーションバー、グローバルナビ</p>
+<p>画面の上にある、主なページへのリンクの列。</p>
+<p><b>こんなときに:</b> ほかのページへの行き方が分からない</p>
+<p class="ask">ここは「ナビバー」で作ってください。決まり: 今いるページを色以外（下線など）でも示す。</p><button type="button">依頼文をコピー</button></div></li>
+<li id="サイドバー" data-q="サイドバー サイドナビ、サイドメニュー 画面の横に固定した、縦並びのメニュー メニューの数が多く、上の列に入りきらない"><svg viewBox="0 0 120 72" aria-hidden="true"><rect class="f" x="6" y="6" width="30" height="60" rx="2"/><rect class="a" x="10" y="12" width="22" height="5" rx="2"/><rect class="l" x="10" y="23" width="22" height="3" rx="2"/><rect class="l" x="10" y="32" width="22" height="3" rx="2"/><rect class="l" x="10" y="41" width="22" height="3" rx="2"/><rect class="l" x="46" y="14" width="60" height="4" rx="2"/><rect class="l" x="46" y="24" width="48" height="3" rx="2"/></svg><div><h2>サイドバー</h2>
+<p class="muted">別の呼び方: サイドナビ、サイドメニュー</p>
+<p>画面の横に固定した、縦並びのメニュー。</p>
+<p><b>こんなときに:</b> メニューの数が多く、上の列に入りきらない</p>
+<p class="ask">ここは「サイドバー」で作ってください。決まり: 狭い画面では隠し、メニューボタンで開く。</p><button type="button">依頼文をコピー</button></div></li>
+<li id="タブ" data-q="タブ タブ切り替え 同じ場所の中身を、見出しを押して切り替える部品 関連する内容が縦に長く並んでいる"><svg viewBox="0 0 120 72" aria-hidden="true"><rect class="l" x="12" y="14" width="24" height="4" rx="2"/><rect class="a" x="10" y="22" width="28" height="3" rx="2"/><rect class="l" x="48" y="14" width="24" height="4" rx="2"/><rect class="l" x="84" y="14" width="24" height="4" rx="2"/><rect class="r" x="6" y="25" width="108" height="41" rx="2"/></svg><div><h2>タブ</h2>
+<p class="muted">別の呼び方: タブ切り替え</p>
+<p>同じ場所の中身を、見出しを押して切り替える部品。</p>
+<p><b>こんなときに:</b> 関連する内容が縦に長く並んでいる</p>
+<p class="ask">ここは「タブ」で作ってください。決まり: 選択中を色以外でも示し、切り替えても入力中の内容を消さない。</p><button type="button">依頼文をコピー</button></div></li>
+<li id="パンくず" data-q="パンくず パンくずリスト、ブレッドクラム 「ホーム › 一覧 › 詳細」のように、今いる場所を示す列 階層が深く、上のページに戻りにくい"><svg viewBox="0 0 120 72" aria-hidden="true"><rect class="l" x="8" y="14" width="22" height="4" rx="2"/><rect class="f" x="34" y="14" width="3" height="4" rx="2"/><rect class="l" x="41" y="14" width="22" height="4" rx="2"/><rect class="f" x="67" y="14" width="3" height="4" rx="2"/><rect class="a" x="74" y="14" width="30" height="4" rx="2"/><rect class="r" x="6" y="28" width="108" height="38" rx="2"/></svg><div><h2>パンくず</h2>
+<p class="muted">別の呼び方: パンくずリスト、ブレッドクラム</p>
+<p>「ホーム › 一覧 › 詳細」のように、今いる場所を示す列。</p>
+<p><b>こんなときに:</b> 階層が深く、上のページに戻りにくい</p>
+<p class="ask">ここは「パンくず」で作ってください。決まり: 上の階層はリンクにし、今いるページはリンクにしない。</p><button type="button">依頼文をコピー</button></div></li>
+<li id="カードグリッド" data-q="カードグリッド カード一覧、カードレイアウト 画像や見出しをまとめた四角い枠を、格子状に並べたもの 商品や記事を見比べて選んでほしい"><svg viewBox="0 0 120 72" aria-hidden="true"><rect class="r" x="6" y="6" width="32" height="60" rx="2"/><rect class="r" x="44" y="6" width="32" height="60" rx="2"/><rect class="r" x="82" y="6" width="32" height="60" rx="2"/><rect class="f" x="10" y="10" width="24" height="24" rx="2"/><rect class="f" x="48" y="10" width="24" height="24" rx="2"/><rect class="f" x="86" y="10" width="24" height="24" rx="2"/><rect class="l" x="10" y="42" width="20" height="3" rx="2"/><rect class="l" x="48" y="42" width="20" height="3" rx="2"/><rect class="l" x="86" y="42" width="20" height="3" rx="2"/></svg><div><h2>カードグリッド</h2>
+<p class="muted">別の呼び方: カード一覧、カードレイアウト</p>
+<p>画像や見出しをまとめた四角い枠を、格子状に並べたもの。</p>
+<p><b>こんなときに:</b> 商品や記事を見比べて選んでほしい</p>
+<p class="ask">ここは「カードグリッド」で作ってください。決まり: 狭い画面では1列にし、カード内の並び順をそろえる。</p><button type="button">依頼文をコピー</button></div></li>
+<li id="リスト" data-q="リスト 一覧、リストビュー 同じ形の項目を1行ずつ縦に並べたもの 件数が多く、上から順に見てほしい"><svg viewBox="0 0 120 72" aria-hidden="true"><rect class="f" x="8" y="9" width="10" height="10" rx="2"/><rect class="l" x="24" y="12" width="60" height="4" rx="2"/><rect class="f" x="8" y="30" width="10" height="10" rx="2"/><rect class="l" x="24" y="33" width="72" height="4" rx="2"/><rect class="f" x="8" y="51" width="10" height="10" rx="2"/><rect class="l" x="24" y="54" width="52" height="4" rx="2"/></svg><div><h2>リスト</h2>
+<p class="muted">別の呼び方: 一覧、リストビュー</p>
+<p>同じ形の項目を1行ずつ縦に並べたもの。</p>
+<p><b>こんなときに:</b> 件数が多く、上から順に見てほしい</p>
+<p class="ask">ここは「リスト」で作ってください。決まり: 1行の主な操作は1つにし、残りはメニューにまとめる。</p><button type="button">依頼文をコピー</button></div></li>
+<li id="テーブル" data-q="テーブル 表、データテーブル 行と列で値を並べたもの 複数の項目を、列ごとに見比べたい"><svg viewBox="0 0 120 72" aria-hidden="true"><rect class="r" x="6" y="6" width="108" height="60" rx="2"/><rect class="f" x="6" y="6" width="108" height="14" rx="2"/><rect class="l" x="12" y="28" width="26" height="3" rx="2"/><rect class="l" x="12" y="41" width="32" height="3" rx="2"/><rect class="l" x="12" y="54" width="24" height="3" rx="2"/><rect class="l" x="60" y="28" width="14" height="3" rx="2"/><rect class="l" x="60" y="41" width="14" height="3" rx="2"/><rect class="l" x="60" y="54" width="14" height="3" rx="2"/><rect class="l" x="92" y="28" width="14" height="3" rx="2"/><rect class="l" x="92" y="41" width="14" height="3" rx="2"/><rect class="l" x="92" y="54" width="14" height="3" rx="2"/></svg><div><h2>テーブル</h2>
+<p class="muted">別の呼び方: 表、データテーブル</p>
+<p>行と列で値を並べたもの。</p>
+<p><b>こんなときに:</b> 複数の項目を、列ごとに見比べたい</p>
+<p class="ask">ここは「テーブル」で作ってください。決まり: 数字は右揃えにし、狭い画面では表の中だけを横スクロールさせる。</p><button type="button">依頼文をコピー</button></div></li>
+<li id="フォーム" data-q="フォーム 入力フォーム 入力欄と送信ボタンのまとまり 問い合わせや登録の情報を入力してもらう"><svg viewBox="0 0 120 72" aria-hidden="true"><rect class="l" x="14" y="8" width="24" height="3" rx="2"/><rect class="r" x="14" y="14" width="92" height="11" rx="2"/><rect class="l" x="14" y="31" width="24" height="3" rx="2"/><rect class="r" x="14" y="37" width="92" height="11" rx="2"/><rect class="a" x="14" y="54" width="34" height="11" rx="2"/></svg><div><h2>フォーム</h2>
+<p class="muted">別の呼び方: 入力フォーム</p>
+<p>入力欄と送信ボタンのまとまり。</p>
+<p><b>こんなときに:</b> 問い合わせや登録の情報を入力してもらう</p>
+<p class="ask">ここは「フォーム」で作ってください。決まり: 項目名を入力欄の上に常に出し、エラーは欄のすぐ下に出す。</p><button type="button">依頼文をコピー</button></div></li>
+<li id="モーダル" data-q="モーダル ダイアログ、ポップアップ 画面の手前に出て、答えるまで後ろを操作できない窓 削除などの操作の前に、確認を挟みたい"><svg viewBox="0 0 120 72" aria-hidden="true"><rect class="f" x="0" y="0" width="120" height="72" rx="2"/><rect class="b" x="26" y="14" width="68" height="44" rx="2"/><rect class="l" x="34" y="22" width="40" height="4" rx="2"/><rect class="l" x="34" y="31" width="50" height="3" rx="2"/><rect class="a" x="62" y="43" width="24" height="9" rx="2"/></svg><div><h2>モーダル</h2>
+<p class="muted">別の呼び方: ダイアログ、ポップアップ</p>
+<p>画面の手前に出て、答えるまで後ろを操作できない窓。</p>
+<p><b>こんなときに:</b> 削除などの操作の前に、確認を挟みたい</p>
+<p class="ask">ここは「モーダル」で作ってください。決まり: Escキーと閉じるボタンで閉じられ、閉じたら開いたボタンに戻る。</p><button type="button">依頼文をコピー</button></div></li>
+<li id="ドロワー" data-q="ドロワー 引き出しメニュー、スライドメニュー 画面の端からすべり出てくる面 メニューや絞り込みを、必要なときだけ出したい"><svg viewBox="0 0 120 72" aria-hidden="true"><rect class="f" x="0" y="0" width="120" height="72" rx="2"/><rect class="b" x="66" y="0" width="54" height="72" rx="2"/><rect class="a" x="74" y="12" width="26" height="4" rx="2"/><rect class="l" x="74" y="24" width="36" height="3" rx="2"/><rect class="l" x="74" y="34" width="36" height="3" rx="2"/><rect class="l" x="74" y="44" width="36" height="3" rx="2"/></svg><div><h2>ドロワー</h2>
+<p class="muted">別の呼び方: 引き出しメニュー、スライドメニュー</p>
+<p>画面の端からすべり出てくる面。</p>
+<p><b>こんなときに:</b> メニューや絞り込みを、必要なときだけ出したい</p>
+<p class="ask">ここは「ドロワー」で作ってください。決まり: 背景を押すかEscキーで閉じられ、開いている間は後ろを動かさない。</p><button type="button">依頼文をコピー</button></div></li>
+<li id="トースト" data-q="トースト スナックバー、通知メッセージ 画面の端に短く出て、自動で消える知らせ 保存できたかどうかが分からない"><svg viewBox="0 0 120 72" aria-hidden="true"><rect class="r" x="6" y="6" width="108" height="60" rx="2"/><rect class="l" x="14" y="14" width="50" height="4" rx="2"/><rect class="l" x="14" y="24" width="70" height="3" rx="2"/><rect class="a" x="58" y="48" width="50" height="12" rx="2"/></svg><div><h2>トースト</h2>
+<p class="muted">別の呼び方: スナックバー、通知メッセージ</p>
+<p>画面の端に短く出て、自動で消える知らせ。</p>
+<p><b>こんなときに:</b> 保存できたかどうかが分からない</p>
+<p class="ask">ここは「トースト」で作ってください。決まり: 完了の知らせだけに使い、直しが必要なエラーには使わない。</p><button type="button">依頼文をコピー</button></div></li>
+<li id="バッジ" data-q="バッジ ラベル、通知数の印 項目に添える、小さな文字や数字の印 新着の数や状態を、ひと目で伝えたい"><svg viewBox="0 0 120 72" aria-hidden="true"><rect class="r" x="34" y="18" width="52" height="38" rx="2"/><rect class="l" x="42" y="34" width="32" height="4" rx="2"/><rect class="a" x="76" y="10" width="20" height="14" rx="2"/></svg><div><h2>バッジ</h2>
+<p class="muted">別の呼び方: ラベル、通知数の印</p>
+<p>項目に添える、小さな文字や数字の印。</p>
+<p><b>こんなときに:</b> 新着の数や状態を、ひと目で伝えたい</p>
+<p class="ask">ここは「バッジ」で作ってください。決まり: 色だけに頼らず、短い文字か数字を入れる。</p><button type="button">依頼文をコピー</button></div></li>
+<li id="アコーディオン" data-q="アコーディオン 折りたたみ、開閉パネル 見出しを押すと、その下の中身が開く部品 設定やよくある質問が長く、目的の項目を探しにくい"><svg viewBox="0 0 120 72" aria-hidden="true"><rect class="r" x="6" y="6" width="108" height="13" rx="2"/><rect class="l" x="12" y="11" width="50" height="3" rx="2"/><rect class="a" x="102" y="10" width="6" height="5" rx="2"/><rect class="l" x="12" y="25" width="90" height="3" rx="2"/><rect class="l" x="12" y="32" width="74" height="3" rx="2"/><rect class="r" x="6" y="40" width="108" height="12" rx="2"/><rect class="l" x="12" y="45" width="44" height="3" rx="2"/><rect class="r" x="6" y="54" width="108" height="12" rx="2"/><rect class="l" x="12" y="59" width="56" height="3" rx="2"/></svg><div><h2>アコーディオン</h2>
+<p class="muted">別の呼び方: 折りたたみ、開閉パネル</p>
+<p>見出しを押すと、その下の中身が開く部品。</p>
+<p><b>こんなときに:</b> 設定やよくある質問が長く、目的の項目を探しにくい</p>
+<p class="ask">ここは「アコーディオン」で作ってください。決まり: 見出しだけで中身が分かる文にし、開閉の状態を印で示す。</p><button type="button">依頼文をコピー</button></div></li>
+<li id="空状態" data-q="空状態 エンプティステート、0件表示 まだデータがないときに出す案内 使い始めの画面が真っ白で、何をすればよいか分からない"><svg viewBox="0 0 120 72" aria-hidden="true"><rect class="r" x="6" y="6" width="108" height="60" rx="2"/><rect class="f" x="52" y="13" width="16" height="14" rx="2"/><rect class="l" x="36" y="33" width="48" height="4" rx="2"/><rect class="a" x="42" y="45" width="36" height="12" rx="2"/></svg><div><h2>空状態</h2>
+<p class="muted">別の呼び方: エンプティステート、0件表示</p>
+<p>まだデータがないときに出す案内。</p>
+<p><b>こんなときに:</b> 使い始めの画面が真っ白で、何をすればよいか分からない</p>
+<p class="ask">ここは「空状態」で作ってください。決まり: 何がまだないかと、最初にする操作を1つ示す。</p><button type="button">依頼文をコピー</button></div></li>
+<li id="ローディング表示" data-q="ローディング表示 スケルトン、読み込み中 読み込みが終わるまで出しておく仮の表示 読み込み中に画面が真っ白になる"><svg viewBox="0 0 120 72" aria-hidden="true"><rect class="f" x="8" y="10" width="24" height="24" rx="2"/><rect class="f" x="40" y="12" width="66" height="7" rx="2"/><rect class="f" x="40" y="25" width="46" height="7" rx="2"/><rect class="f" x="8" y="44" width="98" height="6" rx="2"/><rect class="f" x="8" y="56" width="72" height="6" rx="2"/></svg><div><h2>ローディング表示</h2>
+<p class="muted">別の呼び方: スケルトン、読み込み中</p>
+<p>読み込みが終わるまで出しておく仮の表示。</p>
+<p><b>こんなときに:</b> 読み込み中に画面が真っ白になる</p>
+<p class="ask">ここは「ローディング表示」で作ってください。決まり: 読み込み後と同じ大きさの枠を先に出し、画面のずれを防ぐ。</p><button type="button">依頼文をコピー</button></div></li>
+</ul>
+<h2>毎回書かずに済ませるには</h2>
+<p>使うパーツを選ぶと、この決まりを色や余白と一緒に1つのファイルへまとめられます。<a href="./#tool">DESIGN.mdを作る（無料・登録不要）</a></p>
+<p><small>呼び方は製品やチームによって変わります。ここの決まりは、このサイトのツールが使っている一例です。<br>
+<a href="https://github.com/souta0011518-cloud/design-md-generator/issues/new?title=%5B%E6%AC%B2%E3%81%97%E3%81%84%5D%20%E3%83%91%E3%83%BC%E3%83%84%E3%81%AE%E8%BF%BD%E5%8A%A0&amp;body=%E8%BC%89%E3%81%9B%E3%81%A6%E3%81%BB%E3%81%97%E3%81%84%E3%83%91%E3%83%BC%E3%83%84%EF%BC%88%E5%90%8D%E5%89%8D%E3%81%8C%E5%88%86%E3%81%8B%E3%82%89%E3%81%AA%E3%81%91%E3%82%8C%E3%81%B0%E8%A6%8B%E3%81%9F%E7%9B%AE%E3%81%AE%E8%AA%AC%E6%98%8E%E3%81%A7OK%EF%BC%89%3A%20" target="_blank" rel="noopener">載せてほしいパーツを送る（GitHub）</a></small></p>
+<script>
+(function(){
+var q=document.getElementById('q'),items=[].slice.call(document.querySelectorAll('#list li')),count=document.getElementById('count');
+function filter(){
+ var words=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean),n=0;
+ items.forEach(function(li){var t=li.getAttribute('data-q').toLowerCase();li.hidden=!words.every(function(w){return t.indexOf(w)>=0});if(!li.hidden)n++;});
+ count.textContent=n?n+'種を表示中':'見つかりませんでした。別の言葉で探すか、ページ下から知らせてください。';
+}
+q.addEventListener('input',filter);filter();
+items.forEach(function(li){var b=li.querySelector('button');b.onclick=function(){
+ function say(t){b.textContent=t;setTimeout(function(){b.textContent='依頼文をコピー'},2000);}
+ if(!navigator.clipboard){say('このブラウザではコピー非対応');return;}
+ navigator.clipboard.writeText(li.querySelector('.ask').textContent).then(function(){say('コピーしました')},function(){say('コピーできませんでした')});
+};});
+})();
+</script></body></html>

@@ -1,5 +1,7 @@
 # DESIGN.md Generator
 
+Free, no-signup browser tools (Japanese UI) for writing a DESIGN.md that tells AI coding agents which colors, spacing, radii and motion to use, and for checking generated CSS/HTML against it.
+
 入力からDESIGN.mdを生成する静的アプリ。実験リポジトリ cc-monetize-app から公開用に切り出したもの。
 
 - 公開URL: https://souta0011518-cloud.github.io/design-md-generator/

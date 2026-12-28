@@ -20,7 +20,8 @@ pre{background:#111;color:#eee;padding:16px;overflow:auto;white-space:pre-wrap;l
 <body><p><small><a href="./">DESIGN.mdジェネレーター</a></small></p>
 <h1>DESIGN.mdの書き方と見本</h1>
 <p>DESIGN.mdは、AIに画面を作らせる前に渡す「見た目の決まり」のファイルです。色や余白を先に決めておくと、AIが画面ごとに違う値を選ぶ余地を減らせます。</p>
-<p>ここで紹介する8項目は、このサイトのツールが使っている型です。公式の規格ではないので、必要に応じて足したり削ったりしてください。</p>
+<p>DESIGN.mdには、Googleが公開している<a href="https://github.com/google-labs-code/design.md" target="_blank" rel="noopener">仕様（alpha版）</a>があります。先頭に色や余白の値をYAMLで書き、その下に使い方を文章で書く形式です。このサイトのツールは、先頭の値をこの仕様に合わせて書き出します。</p>
+<p>その下の8項目は、このサイト独自の日本語の型です。仕様の見出し（Colors、Layoutなど）とは違うので、必要に応じて足したり削ったりしてください。このサイトはGoogleとは関係ありません。</p>
 
 <h2>コツは、見て確かめられる形で書くこと</h2>
 <p>「おしゃれに」「広めに」と書いても、守れたかどうかを判定できません。数字か名前で書けば、できた画面と見比べられます。</p>
@@ -41,7 +42,47 @@ pre{background:#111;color:#eee;padding:16px;overflow:auto;white-space:pre-wrap;l
 
 <h2>全文の見本</h2>
 <p>予約アプリの紹介ページを想定した見本です。コピーして、値を自分のものに置き換えて使えます。</p>
-<pre id="sample"># DESIGN.md — 予約アプリの紹介ページ
+<pre id="sample">---
+version: alpha
+name: "予約アプリの紹介ページ"
+colors:
+  primary: "#2563eb"
+  on-primary: "#ffffff"
+  accent: "#f59e0b"
+  surface: "#ffffff"
+  on-surface: "#111111"
+  surface-dark: "#111111"
+  on-surface-dark: "#eeeeee"
+typography:
+  heading:
+    fontFamily: "system-ui"
+  body:
+    fontFamily: "system-ui"
+  note:
+    fontFamily: "system-ui"
+rounded:
+  card: 16px
+  button: 16px
+  input: 8px
+spacing:
+  xs: 8px
+  sm: 16px
+  md: 24px
+  lg: 32px
+  xl: 48px
+  2xl: 64px
+motion:
+  transition:
+    duration: 400ms
+    timingFunction: ease-out
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.button}"
+---
+
+# DESIGN.md — 予約アプリの紹介ページ
 
 &gt; AIに画面を作らせる前に読ませる見た目の決まり。ここにない値は使わない。
 

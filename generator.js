@@ -181,6 +181,24 @@
     } catch (e) { return null; }
   }
 
+  // Googleが公開しているDESIGN.md仕様（alpha版）の値の部分。道具が読み取れるよう先頭にYAMLで置く
+  // 名前とフォントは自由入力なのでJSON文字列にする（YAMLの二重引用符文字列としても読める）
+  function frontMatter(o, textOnMain) {
+    var q = JSON.stringify, s = o.space;
+    var F = ['---', 'version: alpha', 'name: ' + q(o.name), 'colors:',
+      '  primary: ' + q(o.color), '  on-primary: ' + q(textOnMain), '  accent: ' + q(o.accent),
+      '  surface: "#ffffff"', '  on-surface: "#111111"'];
+    if (o.dark) F.push('  surface-dark: "#111111"', '  on-surface-dark: "#eeeeee"');
+    F.push('typography:');
+    ['heading', 'body', 'note'].forEach(function (k) { F.push('  ' + k + ':', '    fontFamily: ' + q(String(o.font))); });
+    F.push('rounded:', '  card: ' + o.radius + 'px', '  button: ' + o.radius + 'px', '  input: ' + Math.max(0, Math.round(o.radius / 2)) + 'px');
+    F.push('spacing:');
+    [['xs', 1], ['sm', 2], ['md', 3], ['lg', 4], ['xl', 6], ['2xl', 8]].forEach(function (p) { F.push('  ' + p[0] + ': ' + s * p[1] + 'px'); });
+    F.push('motion:', '  transition:', '    duration: ' + (parseInt(o.motion, 10) || 250) + 'ms', '    timingFunction: ease-out');
+    F.push('components:', '  button-primary:', '    backgroundColor: "{colors.primary}"', '    textColor: "{colors.on-primary}"', '    rounded: "{rounded.button}"', '---', '');
+    return F;
+  }
+
   function buildDesignMd(input) {
     var o = normalize(input);
     var s = o.space;
@@ -194,7 +212,7 @@
     var banLines = lines(o.bans);
     var checkLines = lines(o.checks);
 
-    var L = [];
+    var L = frontMatter(o, textOnMain);
     L.push('# DESIGN.md — ' + o.name, '');
     L.push('> AIに画面を作らせる前に読ませる見た目の決まり。ここにない値は使わない。', '');
     L.push('## 1. 色');
